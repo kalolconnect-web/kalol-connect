@@ -1,0 +1,13 @@
+KALOL CONNECT DEPLOY CHECKLIST
+[ ] Upload the extracted folder contents to the repository ROOT.
+[ ] Confirm index.html, admin.html, signin.html and supabase-config.js are in ROOT.
+[ ] Run the complete updated supabase/schema.sql in Supabase SQL Editor.
+[ ] Create an admin Auth user in Supabase Authentication > Users.
+[ ] Add that Auth user's UUID to public.admin_users using SQL.
+[ ] Enable GitHub Pages: main branch, / (root).
+[ ] Sign in and verify admin access.
+[ ] Upload a test image, create a DRAFT event, and confirm it stays hidden publicly.
+[ ] Publish a test event and verify it appears on the public site.
+[ ] Test edit, pause, republish and delete.
+[ ] Test a banner ad schedule and destination link.
+[ ] Remove test records before launch.
