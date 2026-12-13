@@ -4,6 +4,7 @@
 const ready=window.supabase&&KALOL_SUPABASE_URL&&KALOL_SUPABASE_ANON_KEY;const client=ready?window.supabase.createClient(KALOL_SUPABASE_URL,KALOL_SUPABASE_ANON_KEY):null;const msg=document.getElementById('msg');if(!client)msg.textContent='Set your Supabase URL and publishable key in supabase-config.js.';
 document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;msg.textContent='Signing in…';const {data,error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});if(error){msg.textContent=error.message;return;}const {data:admin,error:ae}=await client.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle();if(ae){msg.textContent='Signed in, but admin access could not be checked. Run supabase/schema.sql and try again.';return;}location.href=admin?'admin.html':'index.html';});
 document.getElementById('signup').addEventListener('click',async()=>{if(!client)return;msg.textContent='Creating account…';const {error}=await client.auth.signUp({email:email.value.trim(),password:password.value});msg.textContent=error?error.message:'Account request sent. Check your email if confirmation is enabled, then sign in. Creating an account does not grant admin access.';});
+  </script></body></html>
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
 const loginForm = document.getElementById('login');
